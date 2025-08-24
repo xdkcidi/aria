@@ -1,0 +1,897 @@
+@import url('https://fonts.googleapis.com/css2?family=Eagle+Lake&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+    --primary-color: #0B3955;
+    --accent-color: #31BAD0;
+    --text-color: #FFFFFF;
+    --secondary-bg: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    font-family: "Noto Sans", sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    width: 100%; /* Фиксирует ширину */
+    max-width: 100%; /* Гарантирует, что не будет превышения */
+    position: relative;
+    overflow-x: hidden; /* Чтобы не создавали горизонтальный скролл */
+
+}
+
+/* Градиентные сферы */
+body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -10%;
+    width: 80vh;
+    height: 80vh;
+    background: radial-gradient(circle, rgba(203, 208, 49, 0.415) 0%, transparent 60%);
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none; /* Чтобы не мешали кликам */
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    bottom: -30%;
+    right: -10%;
+    width: 60vh;
+    height: 60vh;
+    background: radial-gradient(circle, rgba(49, 187, 208, 0.413) 0%, transparent 60%);
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+header {
+    text-align: center;
+    position: relative;
+    background-image: url(./../img/promo.webp);
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+}
+
+/* Стили для гамбургер-меню */
+.hamburger-menu {
+    display: none;
+    position: fixed;
+    top: 20px;
+    right: 40px;
+    z-index: 1000;
+    cursor: pointer;
+}
+
+.hamburger-icon {
+    width: 30px;
+    height: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.hamburger-icon span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: var(--text-color);
+    transition: all 0.3s ease;
+}
+
+/* Анимация при открытии */
+.hamburger-menu.active .hamburger-icon span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger-menu.active .hamburger-icon span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-menu.active .hamburger-icon span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+.top-info {
+    width: 100%;
+}
+
+.top-info ul {
+    padding: 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+    list-style-type: none;
+    margin: 0;
+}
+
+.menu-link {
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 18px;
+    transition: color 0.3s ease;
+}
+
+.menu-link:hover {
+    color: var(--accent-color);
+}
+
+h1 {
+    margin: 0;
+    font-size: 300px;
+    font-family: "Eagle Lake", cursive;
+}
+
+.arrow{
+    margin-top: 50px;
+}
+
+h2 {
+    font-size: 48px;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background-color: var(--accent-color);
+}
+
+.hero-image {
+    width: 100%;
+    height: auto;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+}
+
+section {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.about {
+    position: relative;
+    min-height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 100px 20px;
+    overflow: hidden;
+}
+
+.about::before {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 10%;
+    width: 300px;
+    height: 300px;
+    background-color: rgba(241, 255, 136, 0.15);
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 1;
+    animation: float 8s ease-in-out infinite;
+}
+
+.about::after {
+    content: '';
+    position: absolute;
+    bottom: 20%;
+    right: 10%;
+    width: 400px;
+    height: 400px;
+    background-color: rgba(0, 217, 255, 0.15);
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: 1;
+    animation: float 8s ease-in-out infinite reverse;
+}
+
+.about-text{
+    max-width: 550px;
+    font-size: 24px;
+}
+
+.trailers {
+    text-align: center;
+    padding: 20px;
+}
+
+.main-trailer-container {
+    position: relative;
+    width: 76%;
+    height: 670px;
+    margin: 0 auto 20px;
+    background-color: #000;
+}
+
+.main-poster, .small-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.main-trailer, .small-trailer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    border: none;
+}
+
+.play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: transform 0.2s;
+}
+
+.play-button:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.image-split {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.small-trailer-container {
+    position: relative;
+    width: 15%;
+    height: 170px;
+    cursor: pointer;
+    background-color: #000;
+}
+
+.image-text {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px;
+}
+
+.film-text{
+    font-size: 24px;
+    text-align: left;
+    padding: 0px 40px;
+}
+
+.memory-image {
+    width: 40%;
+    margin-right: 20px;
+}
+
+.faq {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+  
+.faq h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #fff;
+}
+  
+.faq-item {
+    max-width: 1200px;
+    width: 100%;
+    background-color: var(--secondary-bg);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+  
+.faq-item:hover {
+    transform: translateY(-2px);
+}
+  
+.faq-question {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+  
+.faq-toggle {
+    background: none;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+  
+.faq-item.open .faq-toggle {
+    transform: rotate(180deg);
+}
+  
+.faq-question p {
+    margin: 0;
+    font-size: 16px;
+    color: #fff;
+}
+  
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    padding: 0 20px;
+}
+  
+.faq-answer p {
+    color: #fff;
+    padding: 0 0 20px 0;
+    margin: 0;
+    text-align: left;
+}
+  
+.faq-item.open .faq-answer {
+    max-height: 500px;
+    padding: 0 20px;
+}
+
+.logos-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 40px 0;
+    background: #000;
+}
+
+.logos-track {
+    display: flex;
+    gap: 60px;
+    animation: scroll 20s linear infinite;
+    width: max-content;
+    align-items: center; 
+}
+
+.logos-track:hover {
+    animation-play-state: paused;
+}
+
+.logo-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 150px;
+    height: 80px;
+}
+
+.logo-item img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* Общие стили для футера */
+footer {
+    background-image: url(./../img/footer-bg.png);
+    background-size: cover;
+    background-position: center;
+    padding: 40px 20px 20px;
+    position: relative;
+    overflow: hidden;   
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+footer .logo{
+    height: 85px;
+    width: 165px;
+}
+
+.footer-text{
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.social-media {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 20px;
+}
+
+.social-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.social-icon:hover {
+    transform: translateY(-3px);
+}
+
+.links{
+    margin-top: 100px;
+    list-style-type: none;
+}
+
+.link{
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 20px;
+    line-height: 40px;
+}
+
+.subscription-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.news-text{
+    font-size: 24px;
+    text-align: center;
+}
+
+.subscription-form input[type="email"] {
+    flex: 1;
+    font-size: 16px;
+    padding: 15px 50px;
+    border: none;
+    border-radius: 5px;
+    background-color: #D9D9D9;
+    color: var(--text-color);
+}
+
+.subscription-form button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.subscription-form button:hover {
+    transform: translateY(-2px);
+}
+
+/* Стили для копирайта */
+.copyright {
+    text-align: center;
+    font-size: 14px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Тонкая линия сверху */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+img[alt="Aston Martin"],
+img[alt="Ferrari"],
+img[alt="Bugatti"],
+img[alt="Mercedes-Benz"] {
+    width: 200px;
+    height: 120px;
+    object-fit: contain;
+}
+
+img[alt="Rolex"] {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+}
+
+img[alt="Burna"],
+img[alt="Original Gangster"] {
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+}
+
+/* Иконки соцсетей */
+img[alt="YouTube"],
+img[alt="Telegram"],
+img[alt="VK"],
+img[alt="WhatsApp"] {
+    width: 30px;
+    height: 30px;
+}
+
+img[alt="Вниз"] {
+    width: 31px;
+    height: 31px;
+}
+
+/* Трейлер подгоняем под фактические размеры */
+.main-poster {
+    width: 1438px;
+    height: 671px;
+    object-fit: cover;
+}
+
+/* Изображения для раздела Фильмов */
+.memory-image {
+    width: 343px;
+    height: 464px;
+    object-fit: contain;
+}
+
+.small-poster {
+    width: 301px;
+    height: 203px;
+    object-fit: cover;
+}
+
+img[alt="Mansory"] {
+    width: 295px;
+    height: 76px;
+    object-fit: contain;
+}
+
+/* Адаптация для планшетов (1024px) */
+@media (max-width: 1024px) {
+    section {
+        padding: 30px 0px;
+    }
+    .hamburger-menu {
+        display: block;
+    }
+
+    .main-poster {
+        width: 100%;
+        height: auto;
+        max-height: 400px;
+    }
+    
+    .small-poster {
+        width: 100%;
+        height: auto;
+        max-width: 410px;
+        max-height: 220px;
+    }
+    
+    .memory-image {
+        max-width: 100%;
+        height: auto;
+    }
+    
+    .top-info {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 300px;
+        height: 100vh;
+        background-color: rgba(11, 57, 85, 0.95);
+        transition: right 0.3s ease;
+        z-index: 999;
+        padding-top: 80px;
+    }
+    
+    .top-info.active {
+        right: 0;
+    }
+    
+    .top-info ul {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0 20px;
+    }
+    
+    .menu {
+        margin: 15px 0;
+    }
+    
+    .menu-link {
+        font-size: 18px;
+    }
+    
+    /* Запрет скролла при открытом меню */
+    body.menu-open {
+        overflow: hidden;
+    }
+
+    header {
+        text-align: center;
+        position: relative;
+        background-image: url(./../img/promo-tablet.webp);
+        background-size: cover;
+        background-position: center;
+        height: 100vh;
+    }
+
+    h1 {
+        font-size: 200px;
+        margin-top: 200px;
+    }
+    
+    .about{
+        min-height: 300px;
+        padding: 50px 0;
+    }
+    
+    .about-text, .film-text {
+        font-size: 18px;
+        padding: 0 20px;
+    }
+
+    .trailers {
+        padding: 0px;
+    }
+    
+    .main-trailer-container{
+        display: none;
+    }
+
+    .small-trailer-container {
+        width: 40%;
+        height: 220px;
+        margin-bottom: 15px;
+    }
+    
+    .memory-image {
+        width: 80%;
+        margin: 20px auto;
+    }
+    
+    .top-info ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .menu {
+        margin: 0 10px;
+    }
+
+    .faq{
+        padding: 10px;
+    }
+    .faq-item{
+        width: 90%;
+    }
+
+    .footer-text{
+        display: none;
+    }
+    .social-icons {
+        margin-top: 130px;
+        gap: 10px;
+    }
+    .news-text{
+        font-size: 18px;
+    }
+}
+/* Адаптация для телефонов (420px) */
+@media (max-width: 420px) {
+    /* Сброс стандартных отступов */
+    body, html {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .small-poster {
+        width: 100%;
+        height: auto;
+        max-width: 380px;
+        max-height: 200px;
+    }
+
+    .top-info {
+        width: 80%;
+    }
+
+    header {
+        text-align: center;
+        position: relative;
+        background-image: url(./../img/promo-mobile.png);
+        background-size: cover;
+        background-position: center;
+        height: 95vh;
+    }
+    
+    .top-info ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .logo-item {
+        min-width: 120px;
+        height: 60px;
+    }
+    
+    .faq-question {
+        padding: 15px;
+    }
+    
+    .faq-question p {
+        font-size: 14px;
+    }
+
+    h1 {
+        font-size: 150px;
+    }
+    
+    h2 {
+        font-size: 32px;
+    }
+
+    .about{
+        min-height: 300px;
+        padding: 30px 0;
+    }
+    
+    .about-text, .film-text {
+        font-size: 16px;
+        padding: 0 10px;
+    }
+
+    .main-trailer-container{
+        display: none;
+    }
+    
+    .small-trailer-container {
+        width: 90%;
+        height: 180px;
+    }
+    
+    /* Гамбургер-меню */
+    .hamburger-menu {
+        top: 15px;
+        right: 15px;
+        display: block;
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        font-size: 24px;
+        color: white;
+        z-index: 1000;
+        cursor: pointer;
+    }
+    
+    .top-info {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background-color: rgba(11, 57, 85, 0.95);
+        transition: right 0.3s ease;
+        z-index: 999;
+        padding-top: 60px;
+    }
+    
+    .top-info.active {
+        right: 0;
+    }
+    
+    .top-info ul {
+        flex-direction: column;
+        padding: 0 0 0 20px;
+    }
+    
+    .menu {
+        margin: 15px 0;
+    }
+    
+    .menu-link {
+        font-size: 20px;
+    }
+    
+    .image-text {
+        flex-direction: column;
+    }
+    
+    .memory-image {
+        width: 100%;
+        margin: 15px 0;
+    }
+    
+    .footer-container {
+        max-width: 420px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .social-media {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .social-icons {
+        display: flex;
+        gap: 10px;
+        margin-top: 0px;
+    }
+    
+    .links{
+        margin-top: 0px;
+    }
+    
+    .link{
+        font-size: 16px;
+        line-height: 32px;
+    }
+    
+    .subscription-form {
+        display: flex;
+        flex-direction: row;
+        margin-top: 0px;
+    }
+    
+    .news-text{
+        font-size: 18px;
+        text-align: center;
+        margin-top: -20px;
+    }
+    
+    .subscription-form input[type="email"] {
+        padding: 15px 20px;
+        width: 60%;
+    }
+
+    .subscription-form button {
+        padding: 15px 10px;
+        font-size: 16px;
+        width: 30%;
+    }
+    .footer-text{
+        display: none;
+    }
+}

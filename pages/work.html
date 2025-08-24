@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вакансии Кинокомпании Aria</title>
+    <link rel="shortcut icon" href="./../img/lodo-web.png"/>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/work.css">
+</head>
+<body>
+    <header>
+    <!-- Гамбургер-меню -->
+    <div class="hamburger-menu">
+        <div class="hamburger-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+        <div class="top-info">
+            <ul>
+                <li class="menu"><a href="./../index.html" class="menu-link"><img src="./../img/logo.png" alt="Логотип Aria"></a></li>
+                <li class="menu"><a href="./../index.html" class="menu-link">Главная</a></li>
+                <li class="menu"><a href="./../index.html#trailers" class="menu-link">Наши работы</a></li>
+                <li class="menu"><a href="./services.html" class="menu-link">Наши услуги</a></li>
+                <li class="menu"><a href="./team.html" class="menu-link">Команда</a></li>
+                <li class="menu"><a href="./work.html" class="menu-link">Вакансии</a></li>
+                <li class="menu"><a href="./blog.html" class="menu-link">Блог</a></li>
+            </ul>
+        </div>
+        <div class="hero-content"> 
+            <div class="hero-text">
+                <h1 class="gradient-text">Творческий.</h1>
+                <p class="gradient-text-2">Неординарный.</p>
+                <p class="gradient-text-3">Вдохновляющий.</p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="about-work">
+            <p>Кинокомпания "Aria" — это команда талантливых профессионалов, объединенных страстью к созданию уникальных и запоминающихся фильмов. Мы стремимся к инновациям и качеству, сочетая кинематографические техники с театральными традициями. Если вы готовы стать частью нашего творческого процесса и внести свой вклад в создание выдающихся проектов, мы ждем вас!</p>
+        </section>
+
+        <section class="jobs">
+            <div class="job-card">
+                <h3>Сценарист</h3>
+                <div class="job-details">
+                    <ul>
+                        <li>Обязанности: разработка оригинальных сценариев, работа над адаптациями, сотрудничество с режиссерами и продюсерами.</li>
+                        <li>Требования: опыт работы в написании сценариев, знание структуры сценария, креативность и умение работать в команде.</li>
+                    </ul>
+                    <button class="read-more">Читать далее</button>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <h3>Оператор</h3>
+                <div class="job-details">
+                    <ul>
+                        <li>Обязанности: работа с режиссером над визуальным стилем фильма, съемка сцен, создание композиций и освещения.</li>
+                        <li>Требования: опыт работы в качестве оператора, знание современных технологий съемки, креативный подход к визуальному повествованию.</li>
+                    </ul>
+                    <button class="read-more">Читать далее</button>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <h3>Звукорежиссер</h3>
+                <div class="job-details">
+                    <ul>
+                        <li>Обязанности: работа над звуковым оформлением фильма, запись и монтаж звуковых эффектов, создание музыкального сопровождения.</li>
+                        <li>Требования: опыт работы в звукозаписи и монтаже, знание программного обеспечения для работы со звуком, креативный подход к созданию звукового пространства.</li>
+                    </ul>
+                    <button class="read-more">Читать далее</button>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <h3>Режиссер</h3>
+                <div class="job-details">
+                    <ul>
+                        <li>Обязанности: руководство процессом создания фильма, работа с актерами и командой, реализация творческого видения проекта.</li>
+                        <li>Требования: опыт работы в качестве режиссера, знание театральных и кинематографических техник, лидерские качества и креативность.</li>
+                    </ul>
+                    <button class="read-more">Читать далее</button>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <h3>Гример</h3>
+                <div class="job-details">
+                    <ul>
+                        <li>Обязанности: создание образов персонажей, работа с актерами над гримом и прическами, участие в подготовке к съемкам.</li>
+                        <li>Требования: опыт работы в гриме, знание театральной и кинокосметики, внимание к деталям и творческий подход.</li>
+                    </ul>
+                    <button class="read-more">Читать далее</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="application-form">
+            <h3>Если вы хотите стать частью нашей команды, пожалуйста, заполните форму.</h3>
+            <form id="jobApplicationForm">
+                <!-- Первая строка (имя и фамилия) -->
+                <div class="form-group double-field">
+                    <div>
+                        <input type="text" id="firstName" name="firstName" placeholder="Имя" required>
+                    </div>
+                    <div>
+                        <input type="text" id="lastName" name="lastName" placeholder="Фамилия" required>
+                    </div>
+                </div>
+                
+                <!-- Вторая строка (email и телефон) -->
+                <div class="form-group double-field">
+                    <div>
+                        <input type="email" id="email" name="email" placeholder="Email" required>
+                    </div>
+                    <div>
+                        <input type="tel" id="phone" name="phone" placeholder="Телефон" required>
+                    </div>
+                </div>
+                
+                <!-- Остальные поля формы -->
+                <div class="form-group full-width">
+                    <select id="position" name="position" required>
+                        <option value="">Интересующая должность</option>
+                        <option value="screenwriter">Сценарист</option>
+                        <option value="operator">Оператор</option>
+                        <option value="soundEngineer">Звукорежиссер</option>
+                        <option value="director">Режиссер</option>
+                        <option value="makeup">Гример</option>
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <textarea id="message" name="message" placeholder="Сообщение" required></textarea>
+                </div>
+                <div class="form-group full-width">
+                    <label class="checkbox-container">
+                        <input type="checkbox" required>
+                        <span class="checkmark"></span>
+                        Нажимая на кнопку "Отправить" вы соглашаетесь с политикой обработки данных
+                    </label>
+                </div>
+                <button type="submit" class="submit-btn">Отправить</button>
+            </form>
+            <p class="text-post">Если у вас есть вопросы, пожалуйста, свяжитесь с нами по электронной почте: hr@creativevision.com.
+                Мы с нетерпением ждем ваших заявок и надеемся на успешное сотрудничество!</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="social-media">
+                <a href="./../index.html"><img src="./../img/logo.png" alt="Логотип Aria" class="logo"></a>
+                <p class="footer-text">Подписывайтесь на наши социальные сети, чтобы узнавать все новости</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><img src="./../img/icons-telegram.png" alt="Telegram"></a>
+                    <a href="#" class="social-icon"><img src="./../img/icons-youtube.png" alt="YouTube"></a>
+                    <a href="#" class="social-icon"><img src="./../img/icons-vk.png" alt="VK"></a>
+                    <a href="#" class="social-icon"><img src="./../img/icons-whatsapp.png" alt="WhatsApp"></a>
+                </div>
+            </div>
+    
+            <div>
+                <ul class="links">
+                    <li><a href="./../index.html#trailers" class="link">Наши работы</a></li>
+                    <li><a href="./services.html" class="link">Наши услуги</a></li>
+                    <li><a href="./team.html" class="link">Команда</a></li>
+                    <li><a href="./work.html" class="link">Вакансии</a></li>
+                    <li><a href="./blog.html" class="link">Блог</a></li>
+                </ul>
+            </div>
+    
+            <div class="newsletter">
+                <p class="news-text">Оставьте свою почту, чтобы получать самые свежие новости.</p>
+                <form class="subscription-form">
+                    <input type="email" placeholder="Введите ваш e-mail" required>
+                    <button type="submit">Отправить</button>
+                </form>
+            </div>
+        </div>
+    
+        <div class="copyright">
+            © 2025 Aria. Все права защищены.
+        </div>
+    </footer>
+
+    <script src="./../js/script.js"></script>
+</body>
+</html>
+
