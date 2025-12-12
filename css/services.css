@@ -1,0 +1,467 @@
+header {
+    text-align: center;
+    position: relative;
+    background-image: url(./../img/promo-services.png);
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-top: 40px;
+    padding-bottom: 40px;
+    width: 100%;
+}
+
+h1 {
+    font-size: 90px;
+    margin: 0;
+    font-weight: 600;
+    padding: 0;
+}
+
+.text-promo {
+    font-size: 22px;
+    width: 80%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* ================= СПИСОК УСЛУГ (ЯКОРЯ) ================= */
+.list {
+    margin: 0 auto;
+    padding: 60px 20px 40px;
+    max-width: 1100px;
+    box-sizing: border-box;
+}
+
+.services-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.list-item {
+    margin: 0;
+}
+
+.list-link {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 22px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.2s ease, border-color 0.25s ease;
+}
+
+.list-link:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+.list-icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.list-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.list-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.list-subtitle {
+    font-size: 14px;
+    opacity: 0.85;
+    color: #E5F4FF;
+}
+
+.list-cta {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent-color);
+    opacity: 1;
+    white-space: nowrap;
+}
+
+.list-link:hover .list-cta {
+    color: var(--accent-color);
+    text-decoration: underline;
+}
+
+
+/* =============== БЛОКИ КОНКРЕТНЫХ УСЛУГ =============== */
+.services {
+    padding: 40px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    box-sizing: border-box;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.service,
+.service2 {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;  
+    gap: 30px;
+    position: relative;
+    border-radius: 18px;
+    padding: 30px 32px;
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    scroll-margin-top: 80px;
+}
+
+.content-text {
+    flex: 1 1 0;
+    padding: 10px 10px 10px 0;
+    box-sizing: border-box;
+}
+
+.service h2,
+.service2 h2 {
+    font-size: 32px;
+    margin: 0 0 12px; 
+}
+
+.content-graph {
+    flex: 0 0 320px;      
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; 
+    gap: 20px;
+    padding: 10px 0 10px 10px;
+    box-sizing: border-box;
+}
+
+.content-graph img {
+    max-width: 320px;
+    max-height: 260px;
+    width: 100%;
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+.service:hover,
+.service2:hover {
+    transform: translateY(-2px);
+    border-color: rgba(49, 186, 208, 0.7);
+    background: rgba(1, 18, 32, 0.75);
+}
+
+.service p,
+.service2 p {
+    font-size: 20px;
+    margin: 0 0 10px;
+}
+
+/* Кнопка "Стоимость" */
+.watch-button {
+    margin-top: 20px;
+    padding: 12px 26px;
+    font-size: 17px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #FFAE00, #31BAD0);
+    color: #042234;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.watch-button::after {
+    content: "➜";
+    font-size: 18px;
+}
+
+.watch-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+    filter: brightness(1.05);
+}
+
+@media (max-width: 1024px) {
+    header {
+        height: 100vh;
+    }
+
+    .hero-center {
+        padding: 0 24px;
+    }
+
+    h1 {
+        font-size: 72px;
+        margin-bottom: 16px;
+    }
+
+    .text-promo {
+        font-size: 20px;
+        width: 85%;
+    }
+
+    .list {
+        padding: 40px 20px;
+    }
+
+    .list-li {
+        width: 70%;
+        padding: 20px 25px;
+    }
+
+    .list-link {
+        font-size: 24px;
+    }
+
+    .services {
+        max-width: 100%;
+        padding: 30px 20px 40px;
+    }
+
+    .service,
+    .service2 {
+        padding: 24px 20px;
+        gap: 24px;
+    }
+
+    .content-graph {
+        flex-basis: 280px;
+    }
+
+    .service p,
+    .service2 p {
+        font-size: 18px;
+    }
+
+    .content-text {
+        max-width: 55%;
+        padding: 10px;
+    }
+
+    .content-text p {
+        font-size: 18px;
+        line-height: 1.45;
+    }
+
+    .content-graph img {
+        max-width: 100%;
+        max-height: 380px;
+        width: 100%;
+    }
+
+    .watch-button {
+        margin-top: 18px;
+        padding: 14px 28px;
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 55px;
+        margin-top: 28%;
+    }
+
+    .text-promo {
+        font-size: 18px;
+        width: 90%;
+    }
+    .list {
+        padding: 32px 16px 24px;
+    }
+
+    .list-link {
+        padding: 14px 16px;
+    }
+
+    .list-title {
+        font-size: 18px;
+    }
+
+    .list-subtitle {
+        font-size: 13px;
+    }
+
+    .services {
+        max-width: 100%;
+        padding: 16px 12px 24px;
+        box-sizing: border-box;
+        gap: 24px;
+    }
+
+    .service,
+    .service2 {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px 14px;
+        gap: 16px;
+    }
+
+    .service .content-text,
+    .service2 .content-text {
+        max-width: 100%;
+        width: 100%;
+        padding: 0;
+    }
+
+    .service .content-text h2,
+    .service2 .content-text h2 {
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .service .content-text p,
+    .service2 .content-text p {
+        text-align: center;
+        margin-bottom: 8px;
+    }
+
+    .service2 {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+    }
+
+    .content-graph img {
+        max-width: 260px;
+        width: 100%;
+        margin: 0 auto;
+        border-radius: 16px;
+    }
+
+    .watch-button {
+        margin: 0 auto 4px;
+    }
+}
+
+@media (max-width: 500px) {
+    .hero-center {
+        padding: 0 16px;
+    }
+
+    h1 {
+        font-size: 52px;
+        margin-bottom: 18px;
+    }
+
+    .text-promo {
+        font-size: 18px;
+        width: 95%;
+    }
+
+    .list {
+        padding: 24px 12px 16px;
+    }
+
+    .list-li {
+        padding: 12px 14px;
+        margin: 16px 0;
+        border-radius: 15px;
+        width: 85%;
+    }
+
+    .list-li::before {
+        border: none;
+    }
+
+    .services {
+        padding: 10px 12px;
+        gap: 30px;
+    }
+
+    .service {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .content-text {
+        padding: 10px 0;
+    }
+
+    .content-graph {
+        align-items: center;
+        justify-content: center;
+        flex-basis: auto;
+        width: 100%;
+    }
+
+    .content-graph img {
+        max-width: 300px;
+        max-height: 250px;
+        margin: 0 auto;
+    }
+
+    .service h2,
+    .service2 h2 {
+        font-size: 26px;
+    }
+
+    .service p,
+    .service2 p {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .watch-button {
+        font-size: 16px;
+        padding: 12px 22px;
+    }
+}
+
+@media (max-width: 400px) {
+    .list-link {
+        flex-direction: column;  
+        align-items: center; 
+        gap: 10px;
+        padding: 16px 18px;
+    }
+
+    .list-text {
+        width: 100%;
+        text-align: center;
+    }
+
+    .list-cta {
+        margin-left: 0;
+        align-self: center;
+        font-size: 14px;
+        margin-top: 2px;
+    }
+}

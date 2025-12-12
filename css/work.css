@@ -1,0 +1,588 @@
+/* ХЕДЕР С ГЕРОЕМ ДЛЯ СТРАНИЦЫ ВАКАНСИЙ */
+header {
+    background-image: url('../img/promo-work.png');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 100%;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.hero-text h1,
+.hero-text p {
+    font-size: clamp(24px, 10vw, 64px);
+    margin: 10px 0;
+    font-weight: 700;
+}
+
+.gradient-text {
+    color: #FFAE00;
+}
+
+.gradient-text-2 {
+    color: #C300FF;
+}
+
+.gradient-text-3 {
+    color: #00FF84;
+}
+
+/* ОПИСАНИЕ КОМПАНИИ */
+.about-work {
+    margin: 100px auto 80px;
+    padding: 0 30px;
+    text-align: center;
+    width: 70%;
+}
+
+.about-work p {
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+/* БЛОК "ПОЧЕМУ У НАС КЛАССНО РАБОТАТЬ" */
+.why-aria {
+    max-width: 1100px;
+    margin: 0 auto 40px;
+    padding: 0 20px;
+}
+
+.why-title {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 24px;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.why-item {
+    border-radius: 18px;
+    padding: 18px 18px 20px;
+    border: 2px solid #31BAD0;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+}
+
+.why-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 0 0, rgba(255,174,0,0.18), transparent 55%);
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+.why-icon {
+    position: relative;
+    z-index: 1;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.why-item h3 {
+    position: relative;
+    z-index: 1;
+    font-size: 18px;
+    margin: 0 0 6px;
+}
+
+.why-item p {
+    position: relative;
+    z-index: 1;
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0.95;
+}
+
+/* СЕКЦИЯ ВАКАНСИЙ */
+.jobs {
+    margin: 0 auto 40px;
+    padding: 40px 20px;
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* Карточка вакансии */
+.job-card {
+    position: relative;
+    border-radius: 18px;
+    padding: 24px 24px 26px;
+    background:
+        radial-gradient(circle at 0 0, rgba(255,174,0,0.16), transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(0,255,132,0.14), transparent 60%),
+        #13334F;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.job-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 18px;
+    right: 18px;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #FFAE00, #31BAD0);
+    opacity: 0.95;
+}
+
+.job-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.job-card h3 {
+    font-size: 24px;
+    margin: 12px 0 10px;
+    color: #ffffff;
+}
+
+.job-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.95;
+    margin-bottom: 12px;
+}
+
+.job-meta-pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(5, 35, 54, 0.9);
+    color: #E5F7FF;
+}
+
+.job-details ul {
+    padding: 0;
+    margin: 0 0 20px 0;
+    list-style-position: inside;
+}
+
+.job-details li {
+    margin-bottom: 10px;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.job-details li::marker {
+    color: #31BAD0;
+}
+
+/* Кнопка "Откликнуться" */
+.read-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 220px;
+    margin-top: 8px;
+    padding: 10px 22px;
+    font-size: 15px;
+    border: 2px solid rgba(49, 186, 208, 0.8);
+    border-radius: 999px;
+    background-color: transparent;
+    color: #E6FBFF;
+    font-weight: 500;
+    cursor: pointer;
+    gap: 8px;
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.read-more::after {
+    content: "→";
+    font-size: 16px;
+}
+
+.read-more:hover {
+    background-color: rgba(49, 186, 208, 0.12);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(49, 186, 208, 0.4);
+}
+
+/* ФОРМА ОТКЛИКА */
+.application-form {
+    max-width: 880px;
+    margin: 0 auto 50px;
+    padding: 40px 36px 34px;
+    color: #EAF5FF;
+    background:
+        radial-gradient(circle at 0 0, rgba(49,186,208,0.25), transparent 55%),
+        rgba(5, 39, 61, 0.96);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.application-form h3 {
+    text-align: center;
+    margin-bottom: 26px;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+/* Группы полей */
+.form-group {
+    margin-bottom: 18px;
+    display: flex;
+    gap: 20px;
+}
+
+.form-group.double-field > div {
+    flex: 1;
+}
+
+.form-group.full-width {
+    width: 100%;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Поля ввода */
+.application-form input,
+.application-form textarea,
+.application-form select {
+    width: 100%;
+    padding: 14px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    background-color: #F5F7FA;
+    color: #042234;
+    font-size: 15px;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    font-family: inherit;
+}
+
+.application-form input::placeholder,
+.application-form textarea::placeholder {
+    color: #6B7280;
+}
+
+.application-form input:focus,
+.application-form textarea:focus,
+.application-form select:focus {
+    border-color: #31BAD0;
+    box-shadow: 0 0 0 1px rgba(49,186,208,0.6);
+    background-color: #ffffff;
+}
+
+/* Select */
+.application-form select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, #042234 50%),
+                      linear-gradient(135deg, #042234 50%, transparent 50%);
+    background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+    background-size: 7px 7px, 7px 7px;
+    background-repeat: no-repeat;
+}
+
+.application-form select option {
+    background-color: #ffffff;
+    color: #042234;
+}
+
+/* Textarea */
+.application-form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+/* Кастомный чекбокс */
+.checkbox-container {
+    display: flex;
+    align-items: flex-start;
+    cursor: pointer;
+    text-align: left;
+    margin: 10px 0 8px;
+    position: relative;
+    padding-left: 32px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #E9F5FF;
+}
+
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 20px;
+    width: 20px;
+    background-color: #F5F7FA;
+    border-radius: 5px;
+    border: 1px solid rgba(15, 23, 42, 0.18);
+}
+
+.checkbox-container:hover input ~ .checkmark {
+    background-color: #ffffff;
+}
+
+.checkbox-container input:checked ~ .checkmark {
+    background-color: #31BAD0;
+    border-color: #1E8FA4;
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.checkbox-container .checkmark:after {
+    left: 6px;
+    top: 2px;
+    width: 6px;
+    height: 12px;
+    border: solid #042234;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* Кнопка отправки формы */
+.submit-btn {
+    background: linear-gradient(90deg, #FFAE00, #31BAD0);
+    color: #042234;
+    border: none;
+    padding: 14px 28px;
+    font-size: 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    min-width: 220px;
+    font-weight: 600;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.submit-btn::after {
+    content: "✉";
+    font-size: 17px;
+}
+
+.submit-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    filter: brightness(1.05);
+}
+
+.form-status {
+    margin-top: 10px;
+    font-size: 14px;
+    text-align: center;
+    min-height: 1.2em;
+}
+
+.form-status--error {
+    color: #ffb3b3;
+}
+
+.form-status--success {
+    color: #a5ffbf;
+}
+
+/* Текст под формой */
+.post-text {
+    font-size: 15px;
+    margin-top: 18px;
+    text-align: center;
+    opacity: 0.9;
+}
+
+.post-text a {
+    color: #31BAD0;
+    text-decoration: none;
+}
+
+.post-text a:hover {
+    text-decoration: underline;
+}
+
+/* АДАПТИВ ДЛЯ СТРАНИЦЫ ВАКАНСИЙ */
+@media (max-width: 1024px) {
+    .about-work {
+        margin: 70px auto 50px;
+        width: 85%;
+        padding: 0 24px;
+    }
+
+    .about-work p {
+        font-size: 20px;
+    }
+
+    .why-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .jobs {
+        max-width: 900px;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        padding: 30px 20px;
+    }
+
+    .job-card {
+        padding: 20px 20px 22px;
+    }
+
+    .application-form {
+        padding: 32px 24px 26px;
+    }
+
+    .form-group.double-field {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .submit-btn {
+        width: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .application-form {
+        width: 92%;
+        padding: 24px 18px 22px;
+        margin: 0 auto 30px;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 500px) {
+    /* HERO */
+    .hero-text {
+        margin-top: 28%;
+        text-align: center;
+        padding: 0 10px;
+    }
+
+    /* ABOUT */
+    .about-work {
+        margin: 50px auto 40px;
+        width: 90%;
+        padding: 0 16px;
+    }
+
+    .about-work p {
+        font-size: 18px;
+        line-height: 1.7;
+    }
+
+    /* WHY GRID */
+    .why-aria {
+        padding: 0 16px;
+    }
+
+    .why-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* JOBS */
+    .jobs {
+        padding: 20px 14px;
+        grid-template-columns: 1fr;
+        max-width: 520px;
+    }
+
+    .job-card {
+        margin: 0;
+    }
+
+    /* FORM */
+    .application-form h3 {
+        font-size: 22px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .application-form select,
+    .application-form input,
+    .application-form textarea {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .form-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .submit-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .checkbox-container {
+        font-size: 13px;
+        padding-left: 30px;
+    }
+
+    .checkmark {
+        height: 20px;
+        width: 20px;
+    }
+
+    .checkbox-container .checkmark:after {
+        left: 6px;
+        top: 2px;
+        width: 6px;
+        height: 12px;
+    }
+
+    .post-text {
+        font-size: 14px;
+    }
+}

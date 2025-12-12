@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кинокомпания Aria</title>
+    <meta name="description" content="Aria — ведущая кинокомпания, создающая уникальные и захватывающие фильмы, которые вдохновляют и развлекают зрителей по всему миру.">
+    <link rel="shortcut icon" href="./img/lodo-web.png"/>
+    <link rel="stylesheet" href="./css/common.css">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="home">
+  <header>
+    <!-- Гамбургер-меню -->
+        <button class="hamburger-menu" aria-label="Открыть меню" aria-expanded="false">
+            <div class="hamburger-icon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </button>
+
+<nav class="top-info" aria-label="Основная навигация">
+    <ul>
+      <li class="menu"><div class="burger-logo"><img src="./img/logo.png" alt="Aria logo"></div></li>
+      <li class="menu"><a href="./index.html" class="menu-link">Главная</a></li>
+      <li class="menu"><a href="#trailers" class="menu-link">Наши работы</a></li>
+      <li class="menu"><a href="./pages/services.html" class="menu-link">Наши услуги</a></li>
+      <li class="menu"><a href="./pages/team.html" class="menu-link">Команда</a></li>
+      <li class="menu"><a href="./pages/work.html" class="menu-link">Вакансии</a></li>
+      <li class="menu"><a href="./pages/blog.html" class="menu-link">Блог</a></li>
+    </ul>
+</nav>
+
+
+
+    <h1>Aria</h1>
+    <a href="#about"><img class="arrow" src="./img/material-symbols_arrow-drop-down-rounded.png" alt="Вниз"></a>
+  </header>
+
+  <main>
+    <section class="about" id="about">
+        <div class="blue"></div>
+        <h2>О нас</h2>
+        <p class="about-text">
+            Кинокомпания Aria – это коллектив талантливых профессионалов, объединённых любовью к киноискусству. 
+            Мы создаём качественные фильмы разных жанров — от трогательных драм до захватывающих триллеров, 
+            ставим во главу угла оригинальный сценарий и глубокое погружение зрителя в мир истории. 
+            Основанная в 2018 году, Aria уже успела завоевать признание критиков и зрителей своими уникальными проектами.
+        </p>
+    </section>
+
+<!-- Главный трейлер + остальные, все работают одинаково -->
+<section class="trailers" id="trailers">
+  <h2>Наши работы</h2>
+
+  <!-- Главный трейлер -->
+  <div class="main-trailer-container trailer-card">
+    <video
+      class="main-video"
+      src="./img/final_trailer_1920.mp4"
+      poster="./img/main-film.webp"
+      preload="metadata"
+    ></video>
+
+    <button
+      class="play-button play-button--big js-play-button"
+      type="button"
+      aria-label="Воспроизвести главный трейлер"
+    >
+      <img src="./img/play-big.png" alt="Воспроизвести">
+    </button>
+  </div>
+
+  <!-- Остальные трейлеры, такие же карточки, но уже чуть уже по стилям -->
+  <div class="image-split">
+
+    <div class="small-trailer-container trailer-card">
+      <video
+        class="main-video"
+        src="./img/film1.mp4"
+        poster="./img/film12.png"
+        preload="metadata"
+      ></video>
+
+      <button
+        class="play-button js-play-button"
+        type="button"
+        aria-label="Воспроизвести трейлер 1"
+      >
+        <img src="./img/play-big.png" alt="Воспроизвести">
+      </button>
+    </div>
+
+    <div class="small-trailer-container trailer-card">
+      <video
+        class="main-video"
+        src="./img/film2.mp4"
+        poster="./img/film13.png"
+        preload="metadata"
+      ></video>
+
+      <button
+        class="play-button js-play-button"
+        type="button"
+        aria-label="Воспроизвести трейлер 2"
+      >
+        <img src="./img/play-big.png" alt="Воспроизвести">
+      </button>
+    </div>
+
+    <div class="small-trailer-container trailer-card">
+      <video
+        class="main-video"
+        src="./img/film3.mp4"
+        poster="./img/film14.png"
+        preload="metadata"
+      ></video>
+
+      <button
+        class="play-button js-play-button"
+        type="button"
+        aria-label="Воспроизвести трейлер 3"
+      >
+        <img src="./img/play-big.png" alt="Воспроизвести">
+      </button>
+    </div>
+
+    <div class="small-trailer-container trailer-card">
+      <video
+        class="main-video"
+        src="./img/film4.mp4"
+        poster="./img/film15.png"
+        preload="metadata"
+      ></video>
+
+      <button
+        class="play-button js-play-button"
+        type="button"
+        aria-label="Воспроизвести трейлер 4"
+      >
+        <img src="./img/play-big.png" alt="Воспроизвести">
+      </button>
+    </div>
+
+  </div>
+</section>
+
+
+    <section class="heart-of-lion">
+        <h2>Сердце льва</h2>
+        <div class="image-text">
+            <p class="film-text">
+                «Сердце Льва» — это захватывающая историческая драма, действие которой разворачивается в период средневековой Европы. 
+                Фильм рассказывает о судьбе молодого рыцаря, вдохновлённого идеалами чести и справедливости, который отправляется 
+                в опасное путешествие, чтобы отстоять свою землю и защитить родных от тирании жестокого правителя.
+                На фоне величественных замков и суровых полей герой сталкивается с предательством, любовью и внутренними конфликтами, 
+                которые ставят под сомнение его веру в идеалы рыцарства. Встречая на своём пути как верных друзей, так и коварных врагов, 
+                он осознаёт, что настоящая сила заключается не только в мечах, но и в мужестве следовать своим убеждениям.
+                «Сердце Льва» — это история о поиске себя, о том, как любовь и дружба способны изменить судьбу, и о том, что даже в самые 
+                тёмные времена можно найти свет.
+            </p>
+            <img src="./img/heart-lion.png" alt="Постер фильма «Сердце льва»" class="memory-image">
+        </div>
+    </section>
+
+    <section class="mirrors-of-memory">
+        <h2>Зеркала памяти</h2>
+        <div class="image-text">
+            <p class="film-text">
+                «Зеркала памяти» — психологический триллер о женщине, которая возвращается в старый загородный дом, чтобы 
+                разобраться с событиями далёкого детства. Каждое зеркало в доме отражает не только её образ, но и фрагменты 
+                прошлого, которые она давно пыталась забыть.
+                Погружаясь всё глубже в свои воспоминания, героиня сталкивается с тревожными видениями, голосами и деталями, 
+                которые не укладываются в привычную картину её жизни. Реальность постепенно смешивается с иллюзиями, 
+                а зритель вместе с ней пытается понять, где правда, а где — игра сознания.
+                «Зеркала памяти» — фильм о том, как болезненные воспоминания могут искажать настоящее, и о том, возможно ли 
+                освободиться от прошлого, если посмотреть ему прямо в глаза.
+            </p>
+            <img src="./img/zerkala.png" alt="Постер фильма «Зеркала памяти»" class="memory-image">
+        </div>
+    </section>
+
+    <section class="faq">
+        <h2>Частые вопросы</h2>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <p>Можно ли прислать вам свой сценарий?</p>
+            <button class="faq-toggle" aria-label="Показать ответ на вопрос о сценариях">
+              <img src="./img/Vector.png" alt="Развернуть ответ">
+            </button>
+          </div>
+          <div class="faq-answer">
+            <p>К сожалению, в данный момент мы не принимаем сценарии от сторонних авторов. Следите за новостями на нашем сайте, возможно, в будущем у нас появятся такие возможности.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <p>Я хочу сыграть в вашем фильме, где подавать заявку?</p>
+            <button class="faq-toggle" aria-label="Показать ответ на вопрос о кастингах">
+              <img src="./img/Vector.png" alt="Развернуть ответ">
+            </button>
+          </div>
+          <div class="faq-answer">
+            <p>О кастингах на наши проекты мы сообщаем в социальных сетях и на сайте. Подписывайтесь на наши обновления, чтобы не пропустить информацию!</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <p>Какие награды у вас есть?</p>
+            <button class="faq-toggle" aria-label="Показать ответ на вопрос о наградах">
+              <img src="./img/Vector.png" alt="Развернуть ответ">
+            </button>
+          </div>
+          <div class="faq-answer">
+            <p>Мы гордимся тем, что наши фильмы и трейлеры были отмечены на различных международных кинофестивалях.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <p>Можно ли провести съёмки с вашей командой?</p>
+            <button class="faq-toggle" aria-label="Показать ответ на вопрос о съёмках">
+              <img src="./img/Vector.png" alt="Развернуть ответ">
+            </button>
+          </div>
+          <div class="faq-answer">
+            <p>Да, наша команда имеет большой опыт в проведении съёмок различной сложности. Свяжитесь с нами через форму обратной связи, чтобы обсудить ваш проект и получить консультацию.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="logos-container">
+        <div class="logos-track">
+            <div class="logo-item"><img src="./img/Bugatti-logo.png" alt="Bugatti"></div>
+            <div class="logo-item"><img src="./img/burna-logo.png" alt="Burna"></div>
+            <div class="logo-item"><img src="./img/ferrari-logo.png" alt="Ferrari"></div>
+            <div class="logo-item"><img src="./img/mercedes-logo.png" alt="Mercedes-Benz"></div>
+            <div class="logo-item"><img src="./img/Aston-Martin-Logo.png" alt="Aston Martin"></div>
+            <div class="logo-item"><img src="./img/MANSORY_Logo-removebg-preview.png" alt="Mansory"></div>
+            <div class="logo-item"><img src="./img/Rolex-logo-removebg-preview.png" alt="Rolex"></div>
+            <div class="logo-item"><img src="./img/og-logo.png" alt="Original Gangster"></div>
+            <!-- Дублируем для бесшовной анимации -->
+            <div class="logo-item"><img src="./img/Bugatti-logo.png" alt="Bugatti"></div>
+            <div class="logo-item"><img src="./img/burna-logo.png" alt="Burna"></div>
+            <div class="logo-item"><img src="./img/ferrari-logo.png" alt="Ferrari"></div>
+            <div class="logo-item"><img src="./img/mercedes-logo.png" alt="Mercedes-Benz"></div>
+            <div class="logo-item"><img src="./img/Aston-Martin-Logo.png" alt="Aston Martin"></div>
+            <div class="logo-item"><img src="./img/MANSORY_Logo-removebg-preview.png" alt="Mansory"></div>
+            <div class="logo-item"><img src="./img/Rolex-logo-removebg-preview.png" alt="Rolex"></div>
+            <div class="logo-item"><img src="./img/og-logo.png" alt="Original Gangster"></div>
+        </div>
+      </div>
+  </main>
+
+  <footer>
+        <div class="footer-container">
+            <div class="social-media">
+                <a href="./index.html"><img src="./img/logo.png" alt="Логотип Aria" class="logo"></a>
+                <p class="footer-text">Подписывайтесь на наши социальные сети, чтобы узнавать все новости</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><img src="./img/icons-telegram.png" alt="Telegram"></a>
+                    <a href="#" class="social-icon"><img src="./img/icons-youtube.png" alt="YouTube"></a>
+                    <a href="#" class="social-icon"><img src="./img/icons-vk.png" alt="VK"></a>
+                    <a href="#" class="social-icon"><img src="./img/icons-whatsapp.png" alt="WhatsApp"></a>
+                </div>
+            </div>
+
+            <div>
+                <ul class="links">
+                    <li><a href="#trailers" class="link">Наши работы</a></li>
+                    <li><a href="./pages/services.html" class="link">Наши услуги</a></li>
+                    <li><a href="./pages/team.html" class="link">Команда</a></li>
+                    <li><a href="./pages/work.html" class="link">Вакансии</a></li>
+                    <li><a href="./pages/blog.html" class="link">Блог</a></li>
+                </ul>
+            </div>
+
+            <div class="newsletter">
+                <p class="news-text">Оставьте свою почту, чтобы получать самые свежие новости.</p>
+                <form class="subscription-form">
+                    <input type="email" placeholder="Введите ваш e-mail" required>
+                    <button type="submit">Отправить</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="copyright">
+            © 2025 Aria. Все права защищены.
+        </div>
+  </footer>
+
+  <script src="./js/script.js"></script>
+</body>
+</html>

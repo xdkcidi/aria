@@ -1,0 +1,501 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* ========= ГЛОБАЛЬНАЯ БАЗА ========= */
+
+:root {
+    --primary-color: #0B3955;
+    --accent-color: #31BAD0;
+    --text-color: #FFFFFF;
+    --secondary-bg: rgba(255, 255, 255, 0.1);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: "Noto Sans", sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    width: 100%;
+    max-width: 100%;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* мягкие фоновые «сферы» для всего сайта */
+
+body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -10%;
+    width: 80vh;
+    height: 80vh;
+    background: radial-gradient(circle, rgba(203, 208, 49, 0.415) 0%, transparent 60%);
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    bottom: -30%;
+    right: -10%;
+    width: 60vh;
+    height: 60vh;
+    background: radial-gradient(circle, rgba(49, 187, 208, 0.413) 0%, transparent 60%);
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ========= ШАПКА / НАВИГАЦИЯ (общая) ========= */
+
+.top-info {
+    width: 100%;
+}
+
+.top-info ul {
+    padding: 20px;
+    margin: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+    list-style: none;
+}
+
+.menu-link {
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 18px;
+    transition: color 0.3s ease;
+}
+
+.menu-link:hover {
+    color: var(--accent-color);
+}
+
+/* логотип, отображаемый только в бургер-меню на мобилках */
+.menu--logo-mobile {
+    display: none;
+}
+
+/* Кнопка-бургер (скрыта на десктопе) */
+
+.hamburger-menu {
+    display: none;
+    position: fixed;
+    top: 20px;
+    right: 40px;
+    z-index: 1000;
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+
+.hamburger-icon {
+    width: 30px;
+    height: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.hamburger-icon span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: var(--text-color);
+    border-radius: 999px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* анимация превращения бургера в крестик */
+
+.hamburger-menu.active .hamburger-icon span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger-menu.active .hamburger-icon span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-menu.active .hamburger-icon span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ========= ОБЩИЙ ФУТЕР ========= */
+
+footer {
+    background-image: url(./../img/footer-bg.png);
+    background-size: cover;
+    background-position: center;
+    padding: 40px 20px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+footer .logo {
+    height: 85px;
+    width: 165px;
+}
+
+.footer-text {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.social-media {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 20px;
+}
+
+.social-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.social-icon:hover {
+    transform: translateY(-3px);
+}
+
+.links {
+    margin-top: 100px;
+    list-style: none;
+    padding-left: 60px;
+    text-align: left;
+}
+
+.link {
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 20px;
+    line-height: 40px;
+}
+
+.link:hover {
+    color: var(--accent-color);
+}
+
+.news-text {
+    font-size: 24px;
+    text-align: center;
+}
+
+/* Форма подписки */
+
+.subscription-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.subscription-form input[type="email"] {
+    flex: 1;
+    font-size: 16px;
+    padding: 15px 50px;
+    border: none;
+    border-radius: 5px;
+    background-color: #D9D9D9;
+    color: #000;
+    outline: none;
+}
+
+.subscription-form input[type="email"]::placeholder {
+    color: #666;
+}
+
+.subscription-form input[type="email"].has-error {
+    outline: 2px solid #ff4d4f;
+}
+
+.subscription-error {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #ffb3b3;
+}
+
+.subscription-form button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    white-space: nowrap;
+}
+
+.subscription-form button:hover {
+    transform: translateY(-2px);
+    background-color: #24a0b6;
+}
+
+.copyright {
+    text-align: center;
+    font-size: 14px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ========= АДАПТИВ ========= */
+
+/* Планшеты */
+@media (max-width: 1024px) {
+    .footer-text {
+        display: none;
+    }
+
+    .social-icons {
+        margin-top: 0;
+        gap: 10px;
+    }
+
+    .news-text {
+        font-size: 18px;
+    }
+}
+
+/* Мобильное меню + футер (до 768px) */
+@media (max-width: 768px) {
+    .hamburger-menu {
+        display: block;
+        top: 16px;
+        right: 16px;
+        z-index: 1200;
+    }
+
+    .hamburger-icon {
+        width: 28px;
+        height: 18px;
+    }
+
+    .top-info {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        right: auto;
+        width: 100%;
+        height: 100vh;
+        background-color: rgba(11, 57, 85, 0.98);
+        z-index: 1100;
+        transition: left 0.3s ease;
+    }
+
+    .top-info.active {
+        left: 0;
+    }
+    .top-info ul {
+        list-style: none;
+        margin: 0;
+        padding: 80px 32px 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        align-items: flex-start;
+    }
+
+    .menu-link {
+        font-size: 22px;
+    }
+
+    body.menu-open {
+        overflow: hidden;
+    }
+
+    /* логотип в бургер-меню */
+    .menu--logo-mobile {
+        display: block;
+        margin-bottom: 24px;
+    }
+
+    .menu--logo-mobile img {
+        width: 160px;
+        height: auto;
+        display: block;
+    }
+
+    /* футер — в колонку */
+    footer {
+        padding: 32px 16px 20px;
+    }
+
+    .footer-container {
+        max-width: 420px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 24px;
+    }
+
+    footer .logo {
+        width: 200px;
+        height: auto;
+    }
+
+    .social-media {
+        align-items: center;
+    }
+
+    .social-icons {
+        margin-top: 8px;
+        gap: 16px;
+        justify-content: center;
+    }
+
+    .social-icons img {
+        width: 34px;
+        height: 34px;
+    }
+
+    .links {
+        margin-top: 0;
+        padding: 0;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    .links .link {
+        font-size: 18px;
+    }
+
+    .newsletter {
+        width: 100%;
+    }
+
+    .subscription-form {
+        justify-content: center;
+    }
+}
+
+/* Доп. правка навигации и футера для очень узких экранов */
+@media (max-width: 500px) {
+    /* навигация: чуть меньше отступы и шаг ссылок */
+    .top-info ul {
+        padding: 80px 24px 24px;
+        gap: 14px;
+    }
+
+    .top-info .menu-link {
+        font-size: 22px;
+    }
+
+    footer .subscription-form {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    footer .subscription-form input[type="email"] {
+        width: 100%;
+    }
+
+    footer .subscription-form button {
+        width: auto;
+        padding: 10px 26px;
+        align-self: center;
+        font-size: 16px;
+    }
+}
+
+/* Маленькие телефоны (до ~420px) */
+@media (max-width: 420px) {
+    .footer-container {
+        max-width: 420px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .social-media {
+        gap: 10px;
+    }
+
+    .social-icons {
+        gap: 10px;
+        margin-top: 0;
+    }
+
+    .social-icons img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .links {
+        margin-top: 0;
+    }
+
+    .link {
+        font-size: 16px;
+        line-height: 32px;
+    }
+
+    .subscription-form {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 0;
+    }
+
+    .news-text {
+        font-size: 18px;
+        text-align: center;
+        margin-top: -20px;
+    }
+
+    .subscription-form input[type="email"] {
+        padding: 15px 20px;
+        width: 100%;
+    }
+
+    .subscription-form button {
+        padding: 15px 10px;
+        font-size: 16px;
+        width: 70%;
+        max-width: 260px;
+        align-self: center;
+    }
+
+    .footer-text {
+        display: none;
+    }
+}

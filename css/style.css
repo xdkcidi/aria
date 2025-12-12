@@ -1,0 +1,712 @@
+@import url('https://fonts.googleapis.com/css2?family=Eagle+Lake&display=swap');
+
+/* ГЛАВНЫЙ ЭКРАН ГЛАВНОЙ СТРАНИЦЫ */
+.home header {
+    text-align: center;
+    position: relative;
+    background-image: url(./../img/promo.webp);
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0 40px;
+}
+
+.burger-logo {
+    display: none;
+}
+
+.top-info.active .burger-logo {
+    display: block;
+}
+
+.burger-logo img {
+    width: 150px;
+    height: auto;
+}
+
+/* Логотип Aria */
+.home h1 {
+    margin: 0;
+    font-family: "Eagle Lake", cursive;
+    font-size: clamp(96px, 18vw, 220px);
+}
+
+.home .arrow {
+    margin-top: 40px;
+}
+
+/* Заголовки секций */
+.home h2 {
+    font-size: 48px;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.home h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background-color: var(--accent-color);
+}
+
+.home main {
+    display: flex;
+    flex-direction: column;
+}
+
+.home section {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+/* Блок "О нас" */
+.home .about {
+    position: relative;
+    min-height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 80px 20px;
+    overflow: hidden;
+}
+
+.home .about::before {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 10%;
+    width: 300px;
+    height: 300px;
+    background-color: rgba(241, 255, 136, 0.15);
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 1;
+    animation: float 8s ease-in-out infinite;
+}
+
+.home .about::after {
+    content: '';
+    position: absolute;
+    bottom: 20%;
+    right: 10%;
+    width: 400px;
+    height: 400px;
+    background-color: rgba(0, 217, 255, 0.15);
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: 1;
+    animation: float 8s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+    0% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -20px, 0); }
+    100% { transform: translate3d(0, 0, 0); }
+}
+
+.home .about-text {
+    max-width: 550px;
+    font-size: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+/* ТРЕЙЛЕРЫ НА ГЛАВНОЙ */
+.home .trailers {
+    text-align: center;
+    padding: 20px;
+}
+
+.main-trailer-container {
+    position: relative;
+    width: min(1200px, 100%);
+    margin: 0 auto 30px;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: #000;
+}
+
+.trailers {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.main-trailer-container {
+    position: relative;
+    width: 76%;
+    max-width: 1200px;
+    margin: 0 auto 30px;
+    background-color: #000;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* большое видео */
+.main-trailer-container .main-video {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* большая кнопка Play поверх видео */
+.play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    border: none;
+    background: none;
+    padding: 0;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.play-button img {
+    max-width: 100%;
+    height: auto;
+}
+
+.play-button:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+}
+
+.play-button.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* миниатюры */
+.image-split {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.small-trailer-container {
+    position: relative;
+    width: 15%;
+    min-width: 200px;
+    aspect-ratio: 16 / 9;  
+    cursor: pointer;
+    background-color: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 0;
+    border: none;
+}
+
+/* видео в маленьких карточках */
+.small-trailer-container .main-video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.small-trailer-container .small-poster {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+
+/* Описание фильмов */
+.image-text {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px;
+    gap: 20px;
+}
+
+.mirrors-of-memory .image-text {
+    flex-direction: row-reverse;
+}
+
+.home .film-text {
+    font-size: 20px;
+    text-align: left;
+    padding: 0 40px 0 0;
+    max-width: 700px;
+}
+
+.home .memory-image {
+    max-width: 340px;
+    width: 40%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* FAQ */
+.home .faq {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.home .faq h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #fff;
+}
+
+.home .faq-item {
+    max-width: 1200px;
+    width: 100%;
+    background-color: var(--secondary-bg);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.home .faq-item:hover {
+    transform: translateY(-2px);
+}
+
+.home .faq-question {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.home .faq-toggle {
+    background: none;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.home .faq-item.open .faq-toggle {
+    transform: rotate(180deg);
+}
+
+.home .faq-question p {
+    margin: 0;
+    font-size: 20px;
+    color: #fff;
+}
+
+.home .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    padding: 0 20px;
+}
+
+.home .faq-answer p {
+    color: #fff;
+    padding: 0 0 20px 0;
+    margin: 0;
+    text-align: left;
+    font-size: 20px;
+}
+
+.home .faq-item.open .faq-answer {
+    max-height: 500px;
+    padding: 0 20px;
+}
+
+/* Логотипы брендов */
+.logos-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 40px 0;
+    background: #000;
+}
+
+/* трек логотипов */
+.logos-track {
+    display: flex;
+    gap: 60px;
+    width: max-content;
+    align-items: center;
+    will-change: transform;
+    cursor: grab;
+    user-select: none;
+}
+
+.logos-container.is-dragging .logos-track {
+    cursor: grabbing;
+}
+
+.home .logo-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 150px;
+    height: 80px;
+}
+
+.home .logo-item img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* Размеры отдельных логотипов по alt */
+.home img[alt="Aston Martin"],
+.home img[alt="Ferrari"],
+.home img[alt="Bugatti"],
+.home img[alt="Mercedes-Benz"] {
+    width: 200px;
+    height: 120px;
+    object-fit: contain;
+}
+
+.home img[alt="Rolex"] {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+}
+
+.home img[alt="Burna"],
+.home img[alt="Original Gangster"] {
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+}
+
+/* Иконки соцсетей */
+.home img[alt="YouTube"],
+.home img[alt="Telegram"],
+.home img[alt="VK"],
+.home img[alt="WhatsApp"] {
+    width: 30px;
+    height: 30px;
+}
+
+/* Стрелка вниз */
+.home img[alt="Вниз"] {
+    width: 31px;
+    height: 31px;
+}
+
+.home .arrow {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 0;
+}
+
+/* АДАПТИВ ГЛАВНОЙ */
+@media (max-width: 1024px) {
+    .home section {
+        padding: 30px 0;
+    }
+
+    .home header {
+        background-image: url(./../img/promo-tablet.webp);
+        height: 100vh;
+    }
+
+    .home h1 {
+        font-size: clamp(96px, 20vw, 180px);
+        margin-top: 120px;
+    }
+
+    .home .about {
+        min-height: 300px;
+        padding: 50px 20px;
+    }
+
+    .home .about-text {
+        font-size: 18px;
+        padding-right: 20px;
+    }
+
+    .home .trailers {
+        padding: 30px 10px;
+    }
+
+    .home .main-trailer-container {
+        display: block;
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto 24px;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .home .heart-of-lion,
+    .home .mirrors-of-memory {
+        padding: 70px 60px;
+    }
+
+    .home .heart-of-lion .image-text,
+    .home .mirrors-of-memory .image-text {
+        column-gap: 50px;
+    }
+
+    .home .film-text {
+        font-size: 18px;
+        line-height: 1.7;
+    }
+
+    .home .memory-image {
+        max-width: 340px;
+    }
+
+    .home .faq {
+        padding: 20px;
+    }
+
+    .home .faq-item {
+        width: 90%;
+    }
+
+    .home footer .social-icons {
+        margin-top: 0;
+    }
+
+    .main-trailer-container {
+        width: 90%;
+    }
+
+    .small-trailer-container {
+        width: 40%;
+        min-width: 180px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .home header {
+        background-image: url(./../img/promo-mobile.png);
+        height: 100vh;
+        padding: 16px 16px 40px;
+        position: relative;
+    }
+
+    .burger-logo img {
+        width: 160px; 
+    }
+
+    .home h1 {
+        font-size: clamp(140px, 26vw, 200px);
+        margin: 0;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -55%);
+        text-align: center;
+    }
+
+    .home section {
+        padding: 32px 16px;
+    }
+
+    .home .about {
+        min-height: auto;
+        padding: 40px 16px 24px;
+    }
+
+    .home .about-text {
+        font-size: 18px;
+        line-height: 1.7;
+        text-align: center;
+    }
+
+    .home .trailers {
+        padding: 40px 24px 24px;
+    }
+
+    .home .main-trailer-container {
+        display: block;
+        width: 100%;
+        margin: 0 auto 20px;
+        border-radius: 18px;
+    }
+
+    .home .image-split {
+        margin-top: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+    }
+
+.home .small-trailer-container {
+    width: calc(50% - 12px);
+    max-width: 280px;
+    aspect-ratio: 16 / 9; 
+    border-radius: 14px;
+}
+
+.home .small-trailer-container .main-video,
+.home .small-trailer-container .small-poster {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+
+    .home .heart-of-lion, 
+    .home .mirrors-of-memory {
+        padding: 0px 20px;
+    }
+
+    .heart-of-lion .image-text,
+    .mirrors-of-memory .image-text {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        text-align: center;
+    }
+
+    .heart-of-lion .memory-image,
+    .mirrors-of-memory .memory-image {
+        order: -1;
+        width: 100%;
+        max-width: 360px;
+        margin: 0 auto;
+    }
+
+    .home .film-text {
+        font-size: 18px;
+        line-height: 1.7;
+        padding: 0;
+        margin-bottom: 8px;
+        text-align: center;
+    }
+
+    .home .faq {
+        padding: 24px 16px 32px;
+    }
+
+    .home .faq-item {
+        width: 100%;
+    }
+
+    .home .faq-question p {
+        font-size: 18px;
+    }
+
+    .home .faq-answer p {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .home header {
+        background-image: url(./../img/promo-mobile.png);
+        height: 100vh;
+        padding: 16px 16px 40px;
+        position: relative;
+    }
+
+    .home h1 {
+        font-size: clamp(80px, 28vw, 150px);
+        margin: 0;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -55%);
+        text-align: center;
+    }
+
+    .home h2 {
+        font-size: 28px;
+    }
+
+    .home .about {
+        min-height: 260px;
+        padding: 30px 10px;
+    }
+
+    .home .about-text,
+    .home .film-text {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 0 10px;
+        font-size: 16px;
+        line-height: 1.6;
+        text-align: center;
+    }
+
+    .image-text {
+        flex-direction: column;
+        margin: 18px 0;
+        gap: 16px;
+    }
+
+    .home .memory-image {
+        width: 100%;
+        max-width: 320px;
+        margin: 10px auto 0;
+    }
+
+    .home .heart-of-lion, 
+    .home .mirrors-of-memory {
+        padding: 0px 30px;
+    }
+
+    .home .trailers {
+        padding: 20px 10px;
+    }
+
+    .home .main-trailer-container,
+    .home .small-trailer-container {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 0 16px;
+        border-radius: 16px;
+        overflow: hidden;
+        background-color: #000;
+        aspect-ratio: 16 / 9;
+    }
+
+    .home .image-split {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .home .main-trailer-container video,
+    .home .small-trailer-container video,
+    .home .main-trailer-container .small-poster,
+    .home .small-trailer-container .small-poster,
+    .home .main-trailer-container .main-video,
+    .home .small-trailer-container .main-video {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        border-radius: 16px;
+    }
+
+    .logos-container {
+        width: 100%;
+        padding: 20px 0;
+    }
+}

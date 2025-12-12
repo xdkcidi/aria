@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Блог кинокомпании Aria</title>
+    <link rel="shortcut icon" href="./../img/lodo-web.png"/>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/blog.css">
+</head>
+<body>
+<header>
+    <!-- Гамбургер-меню -->
+    <button class="hamburger-menu" aria-label="Открыть меню" aria-expanded="false">
+        <div class="hamburger-icon">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </button>
+
+    <nav class="top-info" aria-label="Основная навигация">
+        <ul>
+            <li class="menu">
+                <a href="./../index.html" class="menu-link">
+                    <img src="./../img/logo.png" alt="Логотип Aria">
+                </a>
+            </li>
+            <li class="menu"><a href="./../index.html" class="menu-link">Главная</a></li>
+            <li class="menu"><a href="./../index.html#trailers" class="menu-link">Наши работы</a></li>
+            <li class="menu"><a href="./services.html" class="menu-link">Наши услуги</a></li>
+            <li class="menu"><a href="./team.html" class="menu-link">Команда</a></li>
+            <li class="menu"><a href="./work.html" class="menu-link">Вакансии</a></li>
+            <li class="menu"><a href="./blog.html" class="menu-link">Блог</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero-content">
+        <h1>Последние новости</h1>
+        <p class="text-promo">
+            Читайте последние новости о наших фильмах и следите за процессом создания новых проектов.
+        </p>
+    </div>
+</header>
+
+<main class="blog-content">
+       <!-- Панель поиска и фильтров -->
+    <section class="blog-controls">
+        <!-- Поиск -->
+        <form class="blog-search" id="blog-search-form">
+            <div class="blog-search-icon">🔍</div>
+            <input
+                type="text"
+                id="blog-search"
+                placeholder="Поиск по статьям..."
+                autocomplete="off"
+            >
+            <button type="submit" class="blog-search-btn">Найти</button>
+        </form>
+
+        <!-- Фильтры + сортировка -->
+        <div class="blog-filters-row">
+            <div class="blog-tags">
+                <span class="blog-filters-label">Теги:</span>
+                <button type="button" class="tag-pill is-active" data-tag="all">Все</button>
+                <button type="button" class="tag-pill" data-tag="production">Производство</button>
+                <button type="button" class="tag-pill" data-tag="team">Команда</button>
+                <button type="button" class="tag-pill" data-tag="tips">Советы</button>
+                <button type="button" class="tag-pill" data-tag="festival">Фестивали</button>
+            </div>
+
+            <div class="blog-sort">
+                <label for="sort-select" class="blog-filters-label">Сортировка:</label>
+                <div class="blog-sort-select-wrapper">
+                    <select id="sort-select">
+                        <option value="newest">Сначала новые</option>
+                        <option value="oldest">Сначала старые</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Список постов -->
+    <section class="blog-list">
+
+        <!-- ПОСТ 1 -->
+        <article
+            class="blog-post"
+            data-date="2025-01-17"
+            data-tags="production,team,behind">
+            <div class="post-date">Опубликовано 17 января 2025</div>
+            <h2>За кулисами «Зеркала памяти»</h2>
+            <p class="post-subtitle">
+                Как <a href="./team.html" class="inline-link">Анна Волкова</a> и команда создавали атмосферу психологического триллера
+            </p>
+
+            <ul class="post-tags">
+                <li class="post-tag" data-tag="production">Производство</li>
+                <li class="post-tag" data-tag="team">Команда</li>
+                <li class="post-tag" data-tag="behind">За кадром</li>
+            </ul>
+
+            <img src="./../img/blog1.jpg"
+                 alt="За кулисами съёмок фильма «Зеркала памяти»"
+                 class="post-image">
+
+            <div class="post-content">
+                <p>
+                    Привет, поклонники Aria! Сегодня мы хотим приоткрыть завесу тайны и рассказать о том,
+                    как создавалась напряжённая и загадочная атмосфера в нашем психологическом триллере
+                    «Зеркала памяти».
+                </p>
+                <p>
+                    Работа над фильмом началась с тщательной подготовки. Режиссёр
+                    <a href="./team.html" class="inline-link">Анна Волкова</a>
+                    провела множество встреч с художником-постановщиком, чтобы создать
+                    декорации, которые бы идеально передавали чувство клаустрофобии и тревоги.
+                    Мы выбрали локации с минимальным количеством естественного света,
+                    используя приглушённые тона и игру теней.
+                </p>
+                <p>
+                    Одной из самых сложных задач было передать внутреннее состояние героини
+                    Елизаветы Ивановой. Для этого мы экспериментировали со светом, использовали
+                    зеркала не только как реквизит, но и как важный элемент киноязыка. Особое
+                    внимание уделялось звуковому оформлению: шум ветра за окном, тиканье часов,
+                    шёпот — всё это создаёт ощущение постоянного напряжения.
+                </p>
+                <p>
+                    Работа над «Зеркалами памяти» была настоящим испытанием, но результат
+                    превзошёл все ожидания. Надеемся, вы оценили нашу работу над созданием
+                    атмосферы и с нетерпением ждёте новых проектов.
+                </p>
+            </div>
+        </article>
+
+        <!-- ПОСТ 2 -->
+        <article
+            class="blog-post"
+            data-date="2024-11-15"
+            data-tags="team,interview">
+            <div class="post-date">Опубликовано 15 ноября 2024</div>
+            <h2>Интервью с Андреем Соколовым</h2>
+            <p class="post-subtitle">
+                Разговор с режиссёром <a href="./team.html" class="inline-link">Андреем Соколовым</a>
+                о «Сердце льва» и вдохновении историческими событиями
+            </p>
+
+            <ul class="post-tags">
+                <li class="post-tag" data-tag="team">Команда</li>
+                <li class="post-tag" data-tag="interview">Интервью</li>
+            </ul>
+
+            <img src="./../img/blog2.webp"
+                 alt="Интервью с режиссёром Андреем Соколовым"
+                 class="post-image">
+
+            <div class="post-content">
+                <p>
+                    Сегодня мы представляем вам эксклюзивное интервью с режиссёром
+                    <a href="./team.html" class="inline-link">Андреем Соколовым</a>, создателем
+                    исторической драмы «Сердце льва».
+                    Андрей рассказывает о своих источниках вдохновения, работе с актёрами и о том,
+                    как ему удалось передать атмосферу той эпохи.
+                </p>
+                <p>
+                    <strong>Вопрос:</strong> Что вдохновило вас на создание «Сердца льва»?<br>
+                    <strong>Андрей:</strong> История фильма основана на реальных событиях, но я делал акцент
+                    на человеческих отношениях и внутреннем мире героев. Меня очень впечатляют истории мужества
+                    и самопожертвования, которые через века остаются актуальными.
+                </p>
+                <p>
+                    <strong>Вопрос:</strong> Расскажите о работе с актёрами.<br>
+                    <strong>Андрей:</strong> С актёрами и всей
+                    <a href="./team.html" class="inline-link">командой</a>
+                    мы стремились построить доверие на площадке. Это позволило героям
+                    звучать честно и живо, а сцены — быть по-настоящему эмоциональными.
+                </p>
+                <p>
+                    Мы надеемся, что это интервью поможет вам лучше понять творческий процесс,
+                    стоящий за созданием «Сердца льва», и вдохновит пересмотреть фильм ещё раз.
+                </p>
+            </div>
+        </article>
+
+        <!-- ПОСТ 3 -->
+        <article
+            class="blog-post blog-post--extra"
+            data-date="2024-10-01"
+            data-tags="premiere,team">
+            <div class="post-date">Опубликовано 1 октября 2024</div>
+            <h2>Премьера «Сердца льва» на международном фестивале</h2>
+            <p class="post-subtitle">
+                Как фильм и команда Aria встретили первый большой зал
+            </p>
+
+            <ul class="post-tags">
+                <li class="post-tag" data-tag="premiere">Премьера</li>
+                <li class="post-tag" data-tag="team">Команда</li>
+            </ul>
+
+            <img src="./../img/blog3.webp"
+                 alt="Премьера фильма «Сердце льва»"
+                 class="post-image">
+
+            <div class="post-content">
+                <p>
+                    На осеннем международном фестивале драматического кино состоялась премьера
+                    «Сердца льва». Для всей нашей команды, от режиссёра
+                    <a href="./team.html" class="inline-link">Андрея Соколова</a>
+                    до художника-постановщика, это был важный экзамен.
+                </p>
+                <p>
+                    Зал встретил фильм тёплыми аплодисментами, а после показов зрители подходили,
+                    чтобы поблагодарить за честную и эмоциональную историю. Для нас это главный знак,
+                    что мир героев, созданный в студии Aria, действительно отзывается в сердцах людей.
+                </p>
+                <p>
+                    Сейчас мы готовим расширенную фестивальную версию картины и планируем специальные
+                    показы с обсуждениями вместе с членами нашей
+                    <a href="./team.html" class="inline-link">команды</a>.
+                </p>
+            </div>
+        </article>
+
+        <!-- ПОСТ 4 -->
+        <article
+            class="blog-post blog-post--extra"
+            data-date="2024-08-05"
+            data-tags="production,advertising">
+            <div class="post-date">Опубликовано 5 августа 2024</div>
+            <h2>Как мы создаём трейлеры для брендов</h2>
+            <p class="post-subtitle">
+                От первой идеи до финальной версии ролика
+            </p>
+
+            <ul class="post-tags">
+                <li class="post-tag" data-tag="production">Производство</li>
+                <li class="post-tag" data-tag="advertising">Реклама</li>
+            </ul>
+
+            <img src="./../img/blog4.jpg"
+                 alt="Процесс создания рекламного трейлера"
+                 class="post-image">
+
+            <div class="post-content">
+                <p>
+                    Рекламные ролики — отдельная вселенная, где у нас всего несколько секунд,
+                    чтобы рассказать историю бренда. Мы начинаем с брифа и обсуждения задач
+                    вместе с заказчиком, а затем <a href="./team.html" class="inline-link">
+                    креативная команда</a> предлагает несколько концепций.
+                </p>
+                <p>
+                    После утверждения сценария в работу включаются режиссёр, оператор и специалисты
+                    по пост-продакшну. Важен каждый кадр и каждый звук: динамичный монтаж,
+                    точная цветокоррекция и узнаваемый саунд-дизайн помогают ролику «зацепить»
+                    зрителя уже с первых секунд.
+                </p>
+                <p>
+                    Именно такой подход позволяет нам создавать трейлеры, которые не просто продают,
+                    а рассказывают истории и усиливают ценности бренда.
+                </p>
+            </div>
+        </article>
+
+    </section>
+</main>
+
+<footer>
+    <div class="footer-container">
+        <div class="social-media">
+            <a href="./../index.html">
+                <img src="./../img/logo.png" alt="Логотип Aria" class="logo">
+            </a>
+            <p class="footer-text">Подписывайтесь на наши социальные сети, чтобы узнавать все новости</p>
+            <div class="social-icons">
+                <a href="#" class="social-icon"><img src="./../img/icons-telegram.png" alt="Telegram"></a>
+                <a href="#" class="social-icon"><img src="./../img/icons-youtube.png" alt="YouTube"></a>
+                <a href="#" class="social-icon"><img src="./../img/icons-vk.png" alt="VK"></a>
+                <a href="#" class="social-icon"><img src="./../img/icons-whatsapp.png" alt="WhatsApp"></a>
+            </div>
+        </div>
+
+        <div>
+            <ul class="links">
+                <li><a href="./../index.html#trailers" class="link">Наши работы</a></li>
+                <li><a href="./services.html" class="link">Наши услуги</a></li>
+                <li><a href="./team.html" class="link">Команда</a></li>
+                <li><a href="./work.html" class="link">Вакансии</a></li>
+                <li><a href="./blog.html" class="link">Блог</a></li>
+            </ul>
+        </div>
+
+        <div class="newsletter">
+            <p class="news-text">Оставьте свою почту, чтобы получать самые свежие новости.</p>
+            <form class="subscription-form">
+                <input type="email" placeholder="Введите ваш e-mail" required>
+                <button type="submit">Отправить</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="copyright">
+        © 2025 Aria. Все права защищены.
+    </div>
+</footer>
+
+<script src="../js/script.js"></script>
+</body>
+</html>

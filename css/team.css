@@ -1,0 +1,394 @@
+header {
+    text-align: center;
+    position: relative;
+    background-image: url(./../img/promo-team.webp);
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;    
+    padding: 0 20px;
+}
+
+h1 {
+    font-size: clamp(40px, 6vw, 90px);
+    font-weight: 600;
+    margin: 0 0 20px 0;
+}
+
+.text-promo {
+    font-size: clamp(16px, 2.2vw, 22px);
+    width: 80%;
+    max-width: 900px;
+    margin: 0 auto;
+    line-height: 1.5;
+}
+
+header h1,
+header .text-promo {
+    position: relative;
+    z-index: 5;
+}
+
+/* Градиентные пятна внутри секции команды */
+.team {
+    text-align: center;
+    position: relative;
+    padding: 60px 0;
+}
+
+.team::before {
+    content: '';
+    position: absolute;
+    top: 25%;
+    left: 40%;
+    width: 300px;
+    height: 300px;
+    background-color: rgba(136, 249, 255, 0.268);
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 1;
+    animation: float 8s ease-in-out infinite;
+}
+
+.team::after {
+    content: '';
+    position: absolute;
+    bottom: 30%;
+    right: 30%;
+    width: 400px;
+    height: 400px;
+    background-color: rgba(229, 255, 0, 0.142);
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: 1;
+    animation: float 8s ease-in-out infinite reverse;
+}
+
+/* Анимация плавания пятен */
+@keyframes float {
+    0% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -20px, 0); }
+    100% { transform: translate3d(0, 0, 0); }
+}
+
+/* Сетка участников */
+main {
+    padding: 40px 40px 60px;
+}
+
+.team-members {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.member,
+.member2 {
+    margin: 40px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    background: none;
+    box-shadow: none;
+    padding: 0;
+    border-radius: 0;
+
+    transition: transform 0.3s ease;
+}
+
+.member:hover,
+.member2:hover {
+    transform: translateY(-6px);
+}
+
+.member img,
+.member2 img {
+    border-radius: 20px;
+    max-width: 460px;
+    width: 100%;
+    height: auto;
+    transition: transform 0.4s ease;
+}
+
+/* картинка слегка увеличивается на ховере */
+.member:hover img,
+.member2:hover img {
+    transform: scale(1.03);
+}
+
+.member-content {
+    width: 50%;
+    text-align: left;
+    padding: 40px;
+    box-sizing: border-box;
+}
+
+/* Текст внутри карточек */
+.member-content {
+    width: 50%;
+    text-align: left;
+    padding: 40px;
+    box-sizing: border-box;
+}
+
+.member-h2 {
+    font-size: 38px;
+    margin-bottom: 30px;
+    position: relative;
+    font-weight: 500;
+}
+
+.member-h2::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 13%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background-color: var(--accent-color);
+}
+
+.member-content p {
+    font-size: 22px;
+}
+
+/* Блок "Вступи в нашу команду" */
+.join-team {
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--text-color);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.join-team h2 {
+    font-size: 38px;
+    margin-bottom: 50px;
+    position: relative;
+    font-weight: 500;
+}
+
+.join-team h2::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background-color: var(--accent-color);
+}
+
+/* Карточки ролей */
+.roles {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.role {
+    flex: 1;
+    min-width: 260px;
+    padding: 30px;
+    background-color: var(--secondary-bg);
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box;
+}
+
+.role:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.role h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: var(--accent-color);
+    position: relative;
+}
+
+.role h2::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background-color: var(--accent-color);
+}
+
+.role p {
+    font-size: 16px;
+    line-height: 1.6;
+    padding-top: 20px;
+}
+
+/* Кнопка "Узнать больше" */
+.more-info {
+    display: inline-block;
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 50px;
+    background-color: var(--accent-color);
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(49, 186, 208, 0.3);
+    color: var(--primary-color);     
+    text-decoration: none;  
+}
+
+.more-info:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(49, 186, 208, 0.4);
+    background-color: #28a9c0;
+}
+
+/* Плавное появление блоков при скролле */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Планшеты */
+@media (max-width: 1024px) {
+    header {
+        height: 100vh;
+    }
+
+    h1 {
+        font-size: 80px;
+        margin-top: 25%;
+    }
+
+    main {
+        padding: 30px 20px 40px;
+    }
+
+    .member-h2 {
+        font-size: 32px;
+    }
+
+    .member-content {
+        padding: 20px;
+        width: 55%;
+    }
+
+    .member-content p {
+        font-size: 18px;
+    }
+
+    .member img,
+    .member2 img {
+        max-width: 420px;
+        max-height: 420px;
+    }
+
+    .roles {
+        margin-bottom: 20px;
+    }
+}
+
+@media (min-width: 769px) {
+    header .top-info {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+    }
+}
+
+/* Телефоны */
+@media (max-width: 500px) {
+    h1 {
+        margin-top: 30%;
+        font-size: 60px;
+    }
+
+    .text-promo {
+        font-size: 18px;
+        width: 90%;
+    }
+
+    main {
+        padding: 20px 10px 40px;
+    }
+
+    .member {
+        margin: 10px 0;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .member2 {
+        margin: 10px 0;
+        display: flex;
+        justify-content: center;
+        flex-direction: column-reverse;
+        align-items: center;
+    }
+
+    .member-content {
+        width: 100%;
+        text-align: left;
+        padding: 10px;
+    }
+
+    .member-content p {
+        font-size: 18px;
+    }
+
+    .member img,
+    .member2 img {
+        max-width: 350px;
+        max-height: 350px;
+    }
+
+    .join-team {
+        padding: 20px 10px;
+    }
+
+    .join-team h2 {
+        font-size: 34px;
+        margin-bottom: 35px;
+    }
+
+    .roles {
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+
+    .role {
+        padding: 20px;
+    }
+
+    .role h2 {
+        font-size: 24px;
+    }
+
+    .role p {
+        font-size: 15px;
+        padding-top: 15px;
+    }
+}
